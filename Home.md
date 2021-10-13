@@ -17,7 +17,28 @@
     * **Contributor**: User permissions, and can add/edit/delete assets, models, manufactures, locations, categories, and attributes.
     * **Administrator**: Contributor permissions, and can add/edit/delete users and transactions, including (un)restricting assets; import/export SQL and uninstall.
 # Usage
-TODO
+## Page Layout
+With the exception of the asset details page, each page has a similar layout, but can vary depending on the role of the user.
+### Header
+The header floats at (sticks to) the top of the page.  On its left is the logo and title; in the center are the navigation links to each page; and on the right is the authenticated user menu, asset search field, and shopping cart icon.  The shopping cart is disabled when empty, and its contents appear on the left side of the page when the icon clicked.  The number inside the badge next to the icon shows the number of assets in the cart.
+### Sidebar
+If available, the sidebar resides on the left side of the page.  It may contain a button to add an element.  It also may contain one or more collapsible trees that filter the search results.  Each tree can have up to one selected option.
+### Search Results
+The center of the page displays the table of search results, with additional filtering options above it, including: the number of results pagination navigation links (if applicable), a beginning-of-word text search filter, and possibly other filters.  Certain columns of the table can be sorted by clicking on the sort icon to the right of the column header text.  The current sort order is displayed by the direction of the arrow, with the highest priority column's icon darker than the rest.
+### Footer
+By default, the footer contains various links to learn about or get support for using ISLE.
+## Populating the Database
+The following order is recommended for the initial population of the database with assets.
+1. Add users and assign roles (optional, more can be added later).
+1. Add manufacturers (prerequisite for models).
+1. Add models (prerequisite for assets).
+1. Add locations (prerequisite for assets).
+1. Add categories and attributes (optional, more can be added later).
+1. Add assets.
+## Transacting
+Assets may be checked-in/out in two ways. One asset may be immediately checked-out by clicking on the "Check-out" button on the assets page.  One or more assets may be checked-out at the same time by adding them to your shopping cart by clicking the green icon next to an available asset.  Once added, click on the shopping cart icon in the header, then the "Check-out" button in the shopping cart.  Checking-in assets are done in a similar fashion, except that a returns cart is used, which is displayed below the header when on the assets page.
+
+Assets must be checked-out to a location (for tracking purposes) with an estimated return date, and given a reason (in the Notes field).  They must be returned to their home location when checked-in.
 ## Administrative Overrides
 The Administrator role can emulate other roles and/or users via the `admin` query string parameter array with keys:
 * `role`: Numeric ID of role to emulate listed in the `roles` table and `www/includes/classes/DataModels/Role.php`.  Non-persistent, must be present in HTTP GET request.
