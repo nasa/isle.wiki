@@ -10,7 +10,7 @@
     * **Check-out**: Claim temporary custody of an asset by moving it to a specified location for a specified purpose and estimated time period.
     * **Restrict**: Prevent check-outs of an asset.  This does not preclude use of the assets, but it must remain at its home location, such as for a permanent test fixture or workstation.
     * **Unrestrict**: Allow check-outs of an asset that is currently restricted.
-* **User**: An authenticated person, assigned to one of the following roles (with defined permissions):
+* **User**: An authenticated person, assigned to one of the following roles with associated permissions:
     * **Disabled**: No access.
     * **Viewer**: Can view all assets, models, manufacturers, locations, categories, and attributes, but not transactions or users.
     * **User**: Viewer permissions, but can view transactions, and can check in and out assets.
