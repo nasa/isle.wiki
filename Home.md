@@ -26,7 +26,7 @@ The header floats at (sticks to) the top of the page.  On its left is the logo a
 If available, the sidebar resides on the left side of the page.  It may contain a button to add an element.  It also may contain one or more collapsible trees that filter the search results.  Each tree can have up to one selected option.
 [[https://github.com/nasa/isle/blob/main/doc/sidebar.png|alt=sidebar]]
 ### Search Results
-The center of the page displays the table of search results, with additional filtering options above it, including: the number of results pagination navigation links (if applicable), a beginning-of-word text search filter, and possibly other filters.  Certain columns of the table can be sorted by clicking on the sort icon to the right of the column header text.  The current sort order is displayed by the direction of the arrow, with the highest priority column's icon darker than the rest.
+The center of the page displays the table of search results, with additional filtering options above it, including: the number of results pagination navigation links (if applicable), a beginning-of-word search filter, and possibly other filters.  Certain columns of the table can be sorted by clicking on the sort icon to the right of the column header text.  The current sort order is displayed by the direction of the arrow, with the highest priority column's icon darker than the rest.
 [[https://github.com/nasa/isle/blob/main/doc/searchResults.png|alt=search results]]
 ### Footer
 By default, the footer contains various links to learn about or get support for using ISLE.
