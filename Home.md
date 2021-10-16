@@ -5,7 +5,7 @@
 * **Manufacturer**: The producer or vendor of an asset that specifies a model.
 * **Model**: A manufacturer code that identifies a specific design or option.  There may be may assets of the same model, each with different serial numbers.
 * **Location**: A hierarchical organization of the physical storage and/or usage location of an asset, such as _Campus > Building > Room_.  Every asset has a home location (where it is stored), and possibly a usage location specified by the user during check-out.  
-* **Transaction**: A timestamped action that changes the state (availability) of an asset.
+* **Transaction**: A timestamped action that changes the status (availability) of an asset.
     * **Check-in**:  Return an asset to its home location.
     * **Check-out**: Claim temporary custody of an asset by moving it to a specified location for a specified purpose and estimated time period.
     * **Restrict**: Prevent check-outs of an asset.  This does not preclude use of the assets, but it must remain at its home location, such as for a permanent test fixture or workstation.
@@ -42,7 +42,7 @@ The following order is recommended for the initial population of the database wi
 ## Transacting
 Assets may be checked-in/out in two ways. One asset may be immediately checked-out by clicking on the "Check-out" button on the assets page.  One or more assets may be checked-out at the same time by adding them to your shopping cart by clicking the green icon next to an available asset.  Once added, click on the shopping cart icon in the header, then the "Check-out" button in the shopping cart.  Checking-in assets are done in a similar fashion, except that a returns cart is used, which is displayed below the header when on the assets page.
 
-Assets must be checked-out to a location (for tracking purposes) with an estimated return date, and given a reason (in the Notes field).  They must be returned to their home location when checked-in.
+Assets must be checked-out to a location (for tracking purposes) with an estimated return date, and given a reason (in the Notes field).  They must be returned to their home location when checked-in.  Assets must be available (not checked-out or restricted) before a subsequent check-out or restrict can be transacted.  An asset may only be restricted by an administrator from the asset detail page by clicking on the restrict button.  It may be unrestricted (by an administrator) from the assets detail page by clicking on the unrestrict button, or from its listing on the assets page by clicking on the "unlock" icon.
 ## Deleting
 As ISLE uses a relational database with `ON DELETE CASCADE` set for all foreign keys, deleting a foreign key row will delete all rows in all tables that reference that key.  This was chosen over `ON DELETE RESTRICT` to allow for quick purging of large amounts of data, at the risk of unintentional deletes.  This is why every delete action must be confirmed with two clicks.  Deleting elements below will result in cascading deletions:
 * **Assets**: Deletes all associated transactions.
