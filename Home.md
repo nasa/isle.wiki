@@ -23,10 +23,12 @@ With the exception of the asset details page, each page has a similar layout, bu
 The header floats at (sticks to) the top of the page.  On its left is the logo and title; in the center are the navigation links to each page; and on the right is the authenticated user menu, asset search field, and shopping cart icon.  The shopping cart is disabled when empty, and its contents appear on the left side of the page when the icon clicked.  The number inside the badge next to the icon shows the number of assets in the cart.
 [[https://github.com/nasa/isle/blob/main/doc/header.png|alt=header]]
 ### Sidebar
-If available, the sidebar resides on the left side of the page.  It may contain a button to add an element.  It also may contain one or more collapsible trees that filter the search results.  Each tree can have up to one selected option.
+If available, the sidebar resides on the left side of the page.  It may contain a button to add an element.  It also may contain one or more collapsible trees that filter the search results.  Each tree can have up to one selected option, and the filter can be cleared by clicking on the top-level node.
 [[https://github.com/nasa/isle/blob/main/doc/sidebar.png|alt=sidebar]]
 ### Search Results
 The center of the page displays the table of search results, with additional filtering options above it, including: the number of results pagination navigation links (if applicable), a beginning-of-word search filter, and possibly other filters.  Certain columns of the table can be sorted by clicking on the sort icon to the right of the column header text.  The current sort order is displayed by the direction of the arrow, with the highest priority column's icon darker than the rest.
+
+The assets page has multi-select filters, with manufacturer, model, and series available by default.  Attribute filters can be added by searching for the attribute in the "Add Attribute..." input and selecting the desired attribute.  The "-" symbol is the first option for the series and attribute filters and when selected, will show assets that do not have a value for that filter. Selections can be cleared by clicking on the "Clear" link below each select box.  Attribute select boxes can be removed by clicking the "x" to the right of the attribute name.  All filters are not applied until the "Apply" button is clicked.
 [[https://github.com/nasa/isle/blob/main/doc/searchResults.png|alt=search results]]
 ### Footer
 By default, the footer contains various links to learn about or get support for using ISLE.
