@@ -53,7 +53,12 @@ As ISLE uses a relational database with `ON DELETE CASCADE` set for all foreign 
 * **Manufacturers**: Deletes all associated models.
 * **Models**: Deletes all associated assets.
 * **Users**: Deletes all associated transactions.
-## Administrative Overrides
+## Administrative Functions
+### Import/Export
+Database data (as a SQL script) and uploads (as a tarball) can be imported to/exported from ISLE.  The files imported/exported are gzip-compressed.  Imported SQL scripts are executed directly, so use caution when using this feature.  Imported upload tarballs are extracted to the `uploads_path` defined in the settings, and will overwrite existing files.  Corresponding entries in the `uploads` table are not added, as this should be done by importing a SQL statement.  Exports are intended to be imported to restore an instance after an uninstall.
+### Uninstall
+After confirming an uninstall, all database tables, uploads, and settings will be deleted.  It is recommended that `www/includes/settings.php` is backed up before uninstalling, especially if there are customizations.
+### Overrides
 The Administrator role can emulate other roles and/or users via the `admin` query string parameter array with keys:
 * `role`: Numeric ID of role to emulate listed in the `roles` table and `www/includes/classes/DataModels/Role.php`.  Non-persistent, must be present in HTTP GET request.
 * `user`: Numeric ID of user to emulate listed in the `users` table.  Persistent until changed or re-authenticated.
