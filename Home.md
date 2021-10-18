@@ -75,7 +75,7 @@ ISLE uses [Bootstrap](https://getbootstrap.com) and [Bootstrap Icons](https://ic
 While most settings have literal values, hooks are PHP callables that may return a value and/or output to the buffer.
 ### Authentication
 ISLE has a built-in simple user/password authentication function (`ISLE\Service::userAuthenticator`), but this can be overridden by a custom function.  A common example is to implement LDAP authentication:
-```
+```php
 return [
     'hooks' => [
         'authentication' => function() {
