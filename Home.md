@@ -46,13 +46,15 @@ Assets may be checked-in/out in two ways. One asset may be immediately checked-o
 
 Assets must be checked-out to a location (for tracking purposes) with an estimated return date, and given a reason (in the Notes field).  They must be returned to their home location when checked-in.  Assets must be available (not checked-out or restricted) before a subsequent check-out or restrict can be transacted.  An asset may only be restricted by an administrator from the asset detail page by clicking on the restrict button.  It may be unrestricted (by an administrator) from the assets detail page by clicking on the unrestrict button, or from its listing on the assets page by clicking on the "unlock" icon.
 ## Deleting
-As ISLE uses a relational database with `ON DELETE CASCADE` set for all foreign keys, deleting a foreign key row will delete all rows in all tables that reference that key.  This was chosen over `ON DELETE RESTRICT` to allow for quick purging of large amounts of data, at the risk of unintentional deletes.  This is why every delete action must be confirmed with two clicks.  Deleting elements below will result in cascading deletions:
-* **Assets**: Deletes all associated transactions.
-* **Categories**: Deletes all descendant categories.
-* **Locations**: Deletes all descendant locations, and associated assets and transactions.
-* **Manufacturers**: Deletes all associated models.
-* **Models**: Deletes all associated assets.
-* **Users**: Deletes all associated transactions.
+As ISLE uses a relational database with `ON DELETE CASCADE` set for all foreign keys, deleting a foreign key row will delete all rows in all tables that reference that key.  This was chosen over `ON DELETE RESTRICT` to allow for quick purging of large amounts of data, at the risk of unintentional deletes.  This is why every delete action must be confirmed with two clicks.  See the table below for cascading deletion relationships.
+| Deleting this ... | ... will delete ... |
+| --- | --- |
+| Assets | associated transactions and uploads |
+| Categories | descendant categories |
+| Locations | descendant locations, associated assets, and transactions |
+| Manufacturers | associated models |
+| Models | associated assets and uploads |
+| Users | associated transactions |
 ## Administrative Functions
 ### Import/Export
 Database data (as a SQL script) and uploads (as a tarball) can be imported to/exported from ISLE.  The files imported/exported are gzip-compressed.  Imported SQL scripts are executed directly, so use caution when using this feature.  Imported upload tarballs are extracted to the `uploads_path` defined in the settings, and will overwrite existing files.  Corresponding entries in the `uploads` table are not added, as this should be done by importing a SQL statement.  Exports are intended to be imported to restore an instance after an uninstall.
@@ -117,3 +119,7 @@ return [
 ...
 ];
 ```
+### View Hooks
+* `menu` - Called between the page navigation menu and the user menu; for adding menu entries.
+* `page_start` - Called at the beginning of the main content of a page, after the footer; for adding messages.
+* `page_end` - Called at the end of the main content of a page, before the footer; for adding supplemental content.
