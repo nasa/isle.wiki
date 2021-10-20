@@ -1,3 +1,4 @@
+_\*NOTICE: Active development is underway at [this fork](/bggardner/isle) and will be pushed to this repo after initial testing.  While this wiki is helpful for older versions of ISLE, it is targeted for v2.0.\*_
 # Nomenclature
 * **Asset**: An individual piece of equipment that is uniquely identifiable.
 * **Attribute**: A property or metric of a model or asset, with a specified value.
