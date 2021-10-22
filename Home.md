@@ -56,6 +56,8 @@ As ISLE uses a relational database with `ON DELETE CASCADE` set for all foreign 
 | Manufacturers | associated models |
 | Models | associated assets and uploads |
 | Users | associated transactions |
+## Images
+Any attachments that are detected as images, or the primary image assigned to a model, are resized and thumbnailed for display on the page.  By hovering over thumbnails, larger size images are displayed.  Attachments can still be downloaded in their original format, whereas primary model image originals are discarded.
 ## Administrative Functions
 ### Import/Export
 Database data (as a SQL script) and uploads (as a tarball) can be imported to/exported from ISLE.  The files imported/exported are gzip-compressed.  Imported SQL scripts are executed directly, so use caution when using this feature.  Imported upload tarballs are extracted to the `uploads_path` defined in the settings, and will overwrite existing files.  Corresponding entries in the `uploads` table are not added, as this should be done by importing a SQL statement.  Exports are intended to be imported to restore an instance after an uninstall.
