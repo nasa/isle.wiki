@@ -122,6 +122,8 @@ return [
 ...
 ];
 ```
+### Transactions
+When a transaction, or set of transactions, succeed(s) the `transact` hook is called and passed an array of transaction IDs.  This can be used for sending confirmation to the user or notifications to interested parties.
 ### View Hooks
 * `menu` - Called between the page navigation menu and the user menu; for adding menu entries.
 * `page_start` - Called at the beginning of the main content of a page, after the footer; for adding messages.
